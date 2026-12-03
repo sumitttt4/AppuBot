@@ -53,15 +53,19 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="drag absolute inset-x-0 top-0 h-12" />
-      <div className="relative z-[1] flex flex-col items-center justify-center px-10 text-center" style={{ height: Math.max(380, h - below) }}>
+      {/* the words sit above the bots: one falling in passes behind them, one held (Playground's z-20) goes over them; the
+          column lets the pointer through to a bot behind it, and only its controls take clicks */}
+      <div className="pointer-events-none relative z-[2] flex flex-col items-center justify-center px-10 text-center" style={{ height: Math.max(380, h - below) }}>
         <motion.div {...rise(0.05, 14)}>
-          <Headline className="max-w-[760px] text-[54px] leading-[1.06] [@media(max-height:760px)]:text-[44px]">{t('onboarding.welcome.headline')}</Headline>
+          {/* two balanced lines, set tight: a display size wants a heavier weight and less tracking than body text */}
+          <Headline className="max-w-[680px] text-[64px] leading-[1.02] font-semibold tracking-[-0.04em] [@media(max-height:760px)]:max-w-[560px] [@media(max-height:760px)]:text-[52px] [@media(min-height:880px)]:max-w-[760px] [@media(min-height:880px)]:text-[72px]">{t('onboarding.welcome.headline')}</Headline>
         </motion.div>
-        <motion.div {...rise(0.15, 8)} className="mt-4 flex flex-col items-center gap-1" aria-label={offer}>
-          <span className="text-[19px] leading-[26px] font-semibold text-fg">{free}</span>
-          {paid ? <span className="text-[17px] leading-[24px] text-fg-2">{paid}</span> : null}
+        {/* what is free leads; the price under it is quieter, its figures set to line up */}
+        <motion.div {...rise(0.15, 8)} className="mt-5 flex flex-col items-center gap-0.5 [@media(max-height:760px)]:mt-4" aria-label={offer}>
+          <span className="text-[18px] leading-[26px] font-medium tracking-[-0.015em] text-fg">{free}</span>
+          {paid ? <span className="text-[15px] leading-[22px] text-fg-2 tabular-nums">{paid}</span> : null}
         </motion.div>
-        <motion.div {...rise(0.25, 8)} className="mt-7 flex flex-col items-center gap-2 [@media(max-height:760px)]:mt-5">
+        <motion.div {...rise(0.25, 8)} className="pointer-events-auto mt-8 flex flex-col items-center gap-2 [@media(max-height:760px)]:mt-6">
           <Cta title={t('onboarding.continue')} onClick={onNext} />
           <button
             type="button" onClick={onSignIn} disabled={signingIn}
@@ -75,7 +79,7 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
           </div>
         </motion.div>
         {reduced ? null : (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: grabbed ? 0 : 1 }} transition={{ duration: grabbed ? 0.26 : 0.6, delay: grabbed ? 0 : 1.6 }} className="mt-3 text-note text-muted">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: grabbed ? 0 : 1 }} transition={{ duration: grabbed ? 0.26 : 0.6, delay: grabbed ? 0 : 1.6 }} className="mt-6 text-[13px] leading-[18px] font-medium text-fg-2 [@media(max-height:760px)]:mt-4">
             {t('onboarding.welcome.pickUp')}
           </motion.p>
         )}
