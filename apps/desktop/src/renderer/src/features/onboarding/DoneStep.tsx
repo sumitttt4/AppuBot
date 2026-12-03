@@ -53,7 +53,6 @@ export function DoneStep({ onBack, onFinish, finishing, onCloud, trialDays = 0, 
 
   return (
     <StepShell
-      aura
       title={t('onboarding.done.title')}
       body={bot ? t('onboarding.done.ready', { name: bot.name }) : t('onboarding.done.tryOne')}
       hero={
