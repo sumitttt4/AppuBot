@@ -132,6 +132,7 @@
 @media (prefers-reduced-motion: reduce) { .ob-word, .ob-sheen::after, .ob-pop, .ob-aside, .ob-rise { animation: none; } .ob-lift:hover { translate: none; } }
 /* the dithered details (Dither.tsx): each faded out at its edges by its own mask, coming up slowly */
 .ob-dither { animation: ob-dither 1400ms cubic-bezier(.25, 1, .5, 1) 200ms backwards; }
+.ob-dither-floor { mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / .45) 45%, transparent 100%); }
 .ob-dither-sun { mask-image: radial-gradient(closest-side, #000 35%, rgb(0 0 0 / .4) 70%, transparent 100%); }
 @keyframes ob-dither { from { opacity: 0; } }
 /* three dots waiting, one after another */

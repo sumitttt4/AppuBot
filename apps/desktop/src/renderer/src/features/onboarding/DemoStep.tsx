@@ -6,7 +6,7 @@ import { machineParams, useT } from '../../lib/i18n';
 import { APPU_ORANGE } from './art';
 import { MockReply, MockScreen, MockSent, MockStatus } from './mocks';
 import { DEMO_ACK_MS, DEMO_BOT_NAME, DEMO_TYPED_REPLY, demoGreeting, demoJobFor, demoTimeline, jobsLeft, type DemoJob } from './demoScript';
-import { Cta, TopBar } from './ui';
+import { Cta, Footer, TopBar } from './ui';
 
 type Spot = 'only' | 'first' | 'middle' | 'last';
 type Item =
@@ -133,9 +133,9 @@ export function DemoStep({ onNext, onBack }: { onNext: () => void; onBack: () =>
           </form>
         </div>
       </div>
-      <footer className="flex shrink-0 flex-col items-center px-10 pt-4 pb-7 [@media(max-height:760px)]:pb-4">
+      <Footer>
         <Cta title={t('onboarding.demo.setUp')} onClick={onNext} />
-      </footer>
+      </Footer>
     </div>
   );
 }

@@ -121,6 +121,14 @@ export function Cta({ title, onClick, icon, mark, loading, disabled, variant = '
   );
 }
 
+/**
+ * The bottom of every setup screen: one height, the main action at its top, so that button stands in the same place on
+ * each screen whether or not a quiet action or a note follows it.
+ */
+export function Footer({ children }: { children: ReactNode }) {
+  return <footer className="flex h-[128px] shrink-0 flex-col items-center gap-1 px-10 pt-3 [@media(max-height:760px)]:h-[112px]">{children}</footer>;
+}
+
 /** The quiet second action under it ("Skip for now", "Maybe later"). */
 export function QuietButton({ title, onClick, icon, disabled }: { title: string; onClick: () => void; icon?: IconComponent; disabled?: boolean }) {
   return (

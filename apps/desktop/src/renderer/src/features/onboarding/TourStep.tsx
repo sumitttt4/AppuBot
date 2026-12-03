@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useT } from '../../lib/i18n';
 import { EASE_OUT } from '../../lib/motion';
 import { MockAway, MockChat, MockLive } from './mocks';
-import { Cta, Headline, Lead, PageDots, QuietButton, TopBar } from './ui';
+import { Cta, Footer, Headline, Lead, PageDots, QuietButton, TopBar } from './ui';
 
 const SLIDES = [
   { key: 'job', Mock: MockChat },
@@ -64,9 +64,9 @@ export function TourStep({ onNext, onBack }: { onNext: () => void; onBack: () =>
           </motion.div>
         </AnimatePresence>
       </div>
-      <footer className="flex shrink-0 flex-col items-center px-10 pt-3 pb-7 [@media(max-height:760px)]:pb-4">
+      <Footer>
         <Cta title={last ? t('onboarding.tour.tryDemo') : t('onboarding.next')} onClick={() => go(index + 1)} />
-      </footer>
+      </Footer>
     </div>
   );
 }

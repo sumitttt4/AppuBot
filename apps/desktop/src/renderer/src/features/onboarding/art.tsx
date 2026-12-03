@@ -68,8 +68,8 @@ const SIGN_IN_HOST = 'account.appubot.com';
  */
 export function BrowserWait({ kind, still }: { kind: 'sign-in' | 'checkout'; still?: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-6" aria-hidden>
-      <BotAvatar shape="circle" color={APPU_ORANGE} size={96} mood="listening" still={still} />
+    <div className="flex flex-col items-center gap-5" aria-hidden>
+      <BotAvatar shape="circle" color={APPU_ORANGE} size={84} mood="listening" still={still} />
       <motion.div
         initial={still ? false : { opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', duration: 0.6, bounce: 0.2, delay: 0.25 }}
