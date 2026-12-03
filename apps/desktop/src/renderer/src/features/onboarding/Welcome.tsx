@@ -6,6 +6,7 @@ import { native } from '../../lib/native';
 import { Trans } from '../../lib/Trans';
 import { Playground, heapHeight } from './Playground';
 import { useReducedMotion } from './mocks';
+import { Aura } from './Aura';
 import { Cta, Headline } from './ui';
 
 /** the room the still crew takes at the bottom (Reduce motion) */
@@ -47,14 +48,18 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
   const { w, h } = useWindowSize();
   const [free, paid] = offer.split(' · ');
   const below = reduced ? STILL_CREW_HEIGHT : heapHeight(w, h);
+  const column = Math.max(380, h - below);
+  // the glow is an oval a little wider than the headline, centred on the words, behind them and the bots
+  const aura = { w: Math.min(w * 0.95, 1100), h: Math.min(column * 0.95, 560) };
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="drag absolute inset-x-0 top-0 h-12" />
+      <Aura className="left-1/2 z-0 -translate-x-1/2" style={{ top: column / 2 - aura.h / 2 - 30, width: aura.w, height: aura.h }} />
       {/* the words sit above the bots: one falling in passes behind them, one held (Playground's z-20) goes over them; the
           column lets the pointer through to a bot behind it, and only its controls take clicks */}
       <div
         className="pointer-events-none relative z-[2] flex flex-col items-center justify-center px-10 pb-4 text-center"
-        style={{ height: Math.max(380, h - below) }}
+        style={{ height: column }}
       >
         <div>
           {/* set big and tight: a display size wants a heavier weight and less tracking than body text. Its words arrive one

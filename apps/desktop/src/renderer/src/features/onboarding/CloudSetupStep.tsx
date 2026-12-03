@@ -30,7 +30,7 @@ function Mark({ icon, tone = 'accent', spin }: { icon?: IconComponent; tone?: 'a
   );
 }
 
-interface Screen { mark: ReactNode; title: string; body: ReactNode; note?: string; primary?: StepAction; second?: { title: string; onClick: () => void }; /** a quiet link under the note: the way on with this computer, where the footer's buttons are taken */ quiet?: boolean }
+interface Screen { mark: ReactNode; title: string; body: ReactNode; note?: string; primary?: StepAction; second?: { title: string; onClick: () => void }; /** a quiet link under the note: the way on with this computer, where the footer's buttons are taken */ quiet?: boolean; /** a moment: the orange glow behind it */ aura?: boolean }
 
 /**
  * Setup's cloud path after a plan is picked: the browser has the sign-in, then the checkout, then the computer is
@@ -82,6 +82,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
       case 'sign-in':
         return {
           mark: <BrowserWait kind="sign-in" still={reduced} />,
+          aura: true,
           title: t('onboarding.cloud.signIn'),
           body: t('onboarding.cloud.signInBody'),
           primary: { title: t('onboarding.cloud.signInAgain'), loading: !!busy.signIn, onClick: () => void signInToCloud() },
@@ -90,6 +91,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
       case 'plans':
         return pick ? {
           mark: <BrowserWait kind="checkout" still={reduced} />,
+          aura: true,
           title: t('onboarding.cloud.checkout'),
           body: t('onboarding.cloud.checkoutBody'),
           // a code takes the trial's place: no trial terms to read
@@ -116,6 +118,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
       case 'ready':
         return {
           mark: <Mark icon={Check} tone="success" />,
+          aura: true,
           title: t('onboarding.cloud.ready', { name: stage.name }),
           body: t('onboarding.cloud.readyBody', { thisMachine }),
           primary: { title: t('onboarding.cloud.open'), loading: opening, onClick: () => onOpen(stage.team) },
@@ -141,6 +144,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
   return (
     <StepShell
       hero={screen.mark}
+      aura={screen.aura}
       title={screen.title}
       body={screen.body}
       width="sm"

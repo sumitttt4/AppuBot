@@ -134,3 +134,10 @@
 .dark .ob-live .ob-skel { background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / .14) 50%, transparent 100%); }
 @keyframes ob-skel { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 @media (prefers-reduced-motion: reduce) { .ob-word, .ob-sheen::after, .ob-pop, .ob-aside, .ob-rise, .ob-live .ob-skel { animation: none; } .ob-lift:hover { translate: none; } }
+/* the Paper Shaders glow (Aura.tsx): an oval of light that fades to nothing at its edges, and comes up slowly */
+.ob-aura {
+  mask-image: radial-gradient(closest-side, rgb(0 0 0 / 1.000) 0%, rgb(0 0 0 / 0.972) 10%, rgb(0 0 0 / 0.896) 20%, rgb(0 0 0 / 0.784) 30%, rgb(0 0 0 / 0.648) 40%, rgb(0 0 0 / 0.500) 50%, rgb(0 0 0 / 0.352) 60%, rgb(0 0 0 / 0.216) 70%, rgb(0 0 0 / 0.104) 80%, rgb(0 0 0 / 0.028) 90%, rgb(0 0 0 / 0.000) 100%);
+  animation: ob-aura 1600ms cubic-bezier(.25, 1, .5, 1) 120ms backwards;
+}
+@keyframes ob-aura { from { opacity: 0; scale: .82; } }
+@media (prefers-reduced-motion: reduce) { .ob-aura { animation: none; } }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { cn } from '../../components/ui';
+import { Aura } from './Aura';
 import { Cta, Headline, Lead, QuietButton, TopBar, rise, type StepAction } from './ui';
 
 /** how wide a step's content is */
@@ -11,7 +12,7 @@ const WIDTHS = { sm: 'max-w-[460px]', md: 'max-w-[720px]', lg: 'max-w-[860px]', 
  * step's content, then its one clear action with a quiet second one under it, pinned to the window's bottom so they
  * sit in the same place on every step. The content scrolls when it must (a short window); the actions never do.
  */
-export function StepShell({ hero, title, body, children, onBack, primary, secondary, footnote, width = 'md', tight }: {
+export function StepShell({ hero, title, body, children, onBack, primary, secondary, footnote, width = 'md', tight, aura }: {
   /** above the headline (the crew, a bot, a mark) */
   hero?: ReactNode;
   title: ReactNode;
@@ -26,12 +27,15 @@ export function StepShell({ hero, title, body, children, onBack, primary, second
   width?: keyof typeof WIDTHS;
   /** less room between the headline and a tall content (the plan cards) */
   tight?: boolean;
+  /** the orange glow behind the picture and the headline, for the steps that are a moment (done, waiting on the browser) */
+  aura?: boolean;
 }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <TopBar onBack={onBack} />
       <div className="flex min-h-0 flex-1 overflow-y-auto px-10">
-        <div className={cn('m-auto flex w-full flex-col items-center py-4', WIDTHS[width])}>
+        <div className={cn('relative isolate m-auto flex w-full flex-col items-center py-4', WIDTHS[width])}>
+          {aura ? <Aura strength={0.8} className="-z-10 top-[-60px] left-1/2 h-[440px] w-[min(760px,100vw)] -translate-x-1/2" /> : null}
           {hero ? <motion.div {...rise(0, 12)} className="mb-7 flex justify-center [@media(max-height:760px)]:mb-4">{hero}</motion.div> : null}
           <motion.div {...rise(0.05, 8)} className="flex flex-col items-center gap-3">
             <Headline className="[@media(max-height:760px)]:text-[32px]">{title}</Headline>

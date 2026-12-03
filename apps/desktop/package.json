@@ -34,6 +34,7 @@
     "@hono/node-server": "^2.1.0",
     "@modelcontextprotocol/sdk": "^1.32.0",
     "@novnc/novnc": "1.7.0",
+    "@paper-design/shaders-react": "0.0.82",
     "@trycua/cua-driver": "^0.35.4",
     "croner": "^10.0.0",
     "electron-updater": "^6.6.0",
