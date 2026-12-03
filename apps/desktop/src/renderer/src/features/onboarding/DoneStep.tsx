@@ -67,7 +67,7 @@ export function DoneStep({ onBack, onFinish, finishing, onCloud, trialDays = 0, 
             key={x.title} type="button" disabled={!bot || !!sending} onClick={() => void tryIt(x.prompt)}
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15 + 0.07 * i, ease: [0.25, 1, 0.5, 1] }}
             className={cn(
-              'glass-raised squircle group flex flex-col rounded-[18px] p-4 text-start hover:bg-surface-2 disabled:pointer-events-none',
+              'ob-pane ob-lift squircle group flex flex-col rounded-[18px] p-4 text-start disabled:pointer-events-none',
               sending && sending !== x.prompt && 'opacity-50',
             )}
           >

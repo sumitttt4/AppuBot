@@ -39,7 +39,7 @@ export function PairStep({ onNext, onBack }: { onNext: () => void; onBack: () =>
       {needsSignIn ? <PairSignIn className="mx-auto max-w-[560px] text-start" /> : (
       <div className="mx-auto grid max-w-[680px] grid-cols-1 items-center gap-10 min-[760px]:grid-cols-[272px_minmax(0,1fr)]">
         {/* the code */}
-        <Card className="!rounded-[22px] mx-auto flex w-[272px] flex-col items-center px-5 pt-5 pb-4">
+        <Card className="ob-pane !rounded-[22px] mx-auto flex w-[272px] flex-col items-center px-5 pt-5 pb-4">
           {connected ? (
             <motion.div
               className="flex h-[232px] w-[232px] flex-col items-center justify-center gap-3 text-center"

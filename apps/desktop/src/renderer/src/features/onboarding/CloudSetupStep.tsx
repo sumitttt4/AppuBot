@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { setupComputer, setupTrialTerms, withMachine } from '@appubot/chat-core';
-import { Check, Cloud, ExternalLink, type IconComponent } from '../../components/ui/icons';
+import { Check, Cloud, type IconComponent } from '../../components/ui/icons';
 import { Icon, Spinner } from '../../components/ui';
 import { buyCloud, loadCloud, signInToCloud, useCloud } from '../cloud/cloudAccount';
 import { soldOutText } from '../cloud/names';
@@ -9,6 +9,8 @@ import { machineParams, useT } from '../../lib/i18n';
 import type { PlanPick } from './PlansStep';
 import type { CloudStage } from './setupFlow';
 import { StepShell } from './StepShell';
+import { BrowserWait } from './art';
+import { useReducedMotion } from './mocks';
 import type { StepAction } from './ui';
 
 /** how often the account is read while the browser has the sign-in or the checkout, or the computer is being made */
@@ -21,7 +23,7 @@ function Mark({ icon, tone = 'accent', spin }: { icon?: IconComponent; tone?: 'a
   return (
     <motion.span
       initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-      className={`ab-pill flex size-20 items-center justify-center rounded-[24px] ${look}`}
+      className={`ab-pill flex size-20 items-center justify-center rounded-[24px] shadow-[inset_0_1px_0_rgb(255_255_255/.35),0_0_0_1px_var(--ab-border-subtle)] ${look}`}
     >
       {spin ? <Spinner size={28} /> : icon ? <Icon icon={icon} size={34} /> : null}
     </motion.span>
@@ -50,6 +52,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
   onBack: () => void;
 }) {
   const t = useT();
+  const reduced = useReducedMotion();
   const { thisMachine } = machineParams();
   const busy = useCloud((s) => s.busy);
   const waiting = stage.kind === 'loading' || stage.kind === 'sign-in' || stage.kind === 'making' || (stage.kind === 'plans' && !!pick);
@@ -78,7 +81,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
         return { mark: <Mark spin />, title: t('onboarding.cloud.loading'), body: t('onboarding.cloud.moment'), second: useOwn };
       case 'sign-in':
         return {
-          mark: <Mark icon={ExternalLink} />,
+          mark: <BrowserWait kind="sign-in" still={reduced} />,
           title: t('onboarding.cloud.signIn'),
           body: t('onboarding.cloud.signInBody'),
           primary: { title: t('onboarding.cloud.signInAgain'), loading: !!busy.signIn, onClick: () => void signInToCloud() },
@@ -86,7 +89,7 @@ export function CloudSetupStep({ stage, pick, trialDays, trialPrice, opening, on
         };
       case 'plans':
         return pick ? {
-          mark: <Mark icon={ExternalLink} />,
+          mark: <BrowserWait kind="checkout" still={reduced} />,
           title: t('onboarding.cloud.checkout'),
           body: t('onboarding.cloud.checkoutBody'),
           // a code takes the trial's place: no trial terms to read

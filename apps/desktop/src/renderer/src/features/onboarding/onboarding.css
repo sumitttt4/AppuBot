@@ -114,4 +114,23 @@
 /* what follows the headline rises in after it (each block's delay in --d) */
 .ob-rise { animation: ob-rise 600ms cubic-bezier(.25, 1, .5, 1) var(--d, 0ms) both; }
 @keyframes ob-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .ob-word, .ob-sheen::after, .ob-pop, .ob-aside, .ob-rise { animation: none; } }
+/* a pane in the Glaze build: a raised face with a lit top edge, a hairline and a soft shade under it */
+.ob-pane {
+  background: var(--ab-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 1px var(--ab-border), 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -14px rgb(0 0 0 / .14);
+}
+.dark .ob-pane { box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 0 0 1px var(--ab-border), 0 12px 32px -14px rgb(0 0 0 / .6); }
+/* a picked pane (the AI its bots run on) wears AppuBot's orange round it, with a faint glow of it */
+.ob-pane[aria-checked="true"], .ob-pane[aria-checked="true"]:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 1.5px var(--ab-accent), 0 10px 28px -14px color-mix(in oklab, var(--ab-accent) 55%, transparent); }
+.dark .ob-pane[aria-checked="true"], .dark .ob-pane[aria-checked="true"]:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 0 0 1.5px var(--ab-accent), 0 10px 28px -14px color-mix(in oklab, var(--ab-accent) 60%, transparent); }
+/* a pane to press lifts toward the pointer, its shade deepening */
+.ob-lift { transition: translate 220ms cubic-bezier(.25, 1, .5, 1), box-shadow 220ms ease, transform 150ms var(--ease-t3); }
+@media (hover: hover) and (pointer: fine) {
+  .ob-lift:hover { translate: 0 -2px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 1px var(--ab-border), 0 2px 4px rgb(0 0 0 / .05), 0 18px 40px -14px rgb(0 0 0 / .2); }
+  .dark .ob-lift:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px var(--ab-border), 0 18px 40px -14px rgb(0 0 0 / .7); }
+}
+/* the waiting browser's page is live: a light passes over its bars, over and over */
+.ob-live .ob-skel { background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / .55) 50%, transparent 100%); background-size: 200% 100%; background-repeat: no-repeat; animation: ob-skel 1.6s ease-in-out infinite; }
+.dark .ob-live .ob-skel { background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / .14) 50%, transparent 100%); }
+@keyframes ob-skel { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .ob-word, .ob-sheen::after, .ob-pop, .ob-aside, .ob-rise, .ob-live .ob-skel { animation: none; } .ob-lift:hover { translate: none; } }

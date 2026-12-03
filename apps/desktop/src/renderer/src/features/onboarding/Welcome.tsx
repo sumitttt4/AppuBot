@@ -21,30 +21,6 @@ function useWindowSize(): { w: number; h: number } {
   return size;
 }
 
-/**
- * The headline's words, each arriving a beat after the last: out of a blur, up a little, and from Geist's thin weight
- * to the headline's own. Geist is a variable font, so the weight moves smoothly; an unseen copy of each word at its
- * final weight holds its place, so the lines never shift while it grows. A language written without spaces arrives
- * as one piece. Still: the words as they are.
- */
-function Words({ text, still }: { text: string; still: boolean }) {
-  if (still) return <>{text}</>;
-  const words = text.split(' ');
-  return (
-    <>
-      {words.map((word, i) => (
-        <span key={i}>
-          <span className="inline-grid justify-items-center">
-            <span aria-hidden className="invisible [grid-area:1/1]">{word}</span>
-            <span className="ob-word [grid-area:1/1]" style={{ '--i': i } as CSSProperties}>{word}</span>
-          </span>
-          {i < words.length - 1 ? ' ' : null}
-        </span>
-      ))}
-    </>
-  );
-}
-
 function LinkText({ title, url }: { title: string; url: string }) {
   return (
     <button type="button" onClick={() => void native().openExternal(url)} className="no-drag rounded-[6px] px-1 text-note text-muted underline underline-offset-2 hover:text-fg-2">
@@ -84,7 +60,7 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
           {/* set big and tight: a display size wants a heavier weight and less tracking than body text. Its words arrive one
               by one, each growing out of a blur and out of Geist's thin weights into its semibold (Words) */}
           <Headline className="pointer-events-auto max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.045em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
-            <Words text={t('onboarding.welcome.headline')} still={reduced} />
+            {t('onboarding.welcome.headline')}
           </Headline>
         </div>
         {/* what is free leads; the price under it is quieter, its figures set to line up */}

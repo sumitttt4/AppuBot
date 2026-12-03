@@ -3,7 +3,7 @@
  * headline and one plain line, the page's one clear action (a wide button in AppuBot's orange) with a quiet second one
  * under it. Every step is drawn from these, so they all sit in the same places.
  */
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, type IconComponent } from '../../components/ui/icons';
 import { Icon, Spinner, cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';
@@ -50,11 +50,34 @@ export function TopBar({ onBack, center, right }: { onBack?: () => void; center?
   );
 }
 
-/** A display headline, centred. */
+/**
+ * A headline's words, each arriving a beat after the last: out of a blur, up a little, and from Geist's thin weight
+ * to the headline's own. Geist is a variable font, so the weight moves smoothly; an unseen copy of each word at its
+ * final weight holds its place, so the lines never shift while it grows. A language written without spaces arrives
+ * as one piece. Reduce motion: onboarding.css leaves the words as they are.
+ */
+export function Words({ text }: { text: string }) {
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={`${i}-${word}`}>
+          <span className="inline-grid justify-items-center">
+            <span aria-hidden className="invisible [grid-area:1/1]">{word}</span>
+            <span className="ob-word [grid-area:1/1]" style={{ '--i': i } as CSSProperties}>{word}</span>
+          </span>
+          {i < words.length - 1 ? ' ' : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** A display headline, centred: Geist set semibold and tight, its words arriving one by one (Words) when it is plain text. */
 export function Headline({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <h1 className={cn('text-center font-display text-[40px] leading-[1.12] font-medium tracking-display text-balance text-fg', className)}>
-      {children}
+    <h1 className={cn('text-center font-display text-[40px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-fg', className)}>
+      {typeof children === 'string' ? <Words text={children} /> : children}
     </h1>
   );
 }

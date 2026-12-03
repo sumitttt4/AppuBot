@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { ChevronRight, Cloud, Laptop, type IconComponent } from '../../components/ui/icons';
-import { Icon } from '../../components/ui';
+import { Icon, cn } from '../../components/ui';
 import { machineParams, t, useT } from '../../lib/i18n';
 import { BotCrew } from './art';
 import { freeTag } from './offer';
@@ -8,16 +8,18 @@ import type { CloudStage } from './setupFlow';
 import { StepShell } from './StepShell';
 import { rise } from './ui';
 
-function Choice({ icon, title, tag, price, line, onClick, delay }: {
+function Choice({ icon, title, tag, price, line, onClick, delay, accent }: {
   icon: IconComponent; title: string; tag?: string; price?: string; line: string; onClick: () => void; delay: number;
+  /** the icon in AppuBot's orange (the cloud computer) */
+  accent?: boolean;
 }) {
   return (
     <motion.button
       {...rise(delay, 10)}
       type="button" onClick={onClick}
-      className="ab-press squircle group flex w-full items-center gap-4 rounded-[20px] bg-surface p-5 text-start shadow-[0_0_0_1px_var(--ab-border-subtle)] hover:bg-surface-2 focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_var(--ab-bg),0_0_0_4px_var(--ab-ring)]"
+      className="ab-press ob-pane ob-lift squircle group flex w-full items-center gap-4 rounded-[20px] p-5 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ab-ring)]"
     >
-      <span className="squircle flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-surface-2 text-fg group-hover:bg-surface-3"><Icon icon={icon} size={23} /></span>
+      <span className={cn('squircle flex size-12 shrink-0 items-center justify-center rounded-[14px] shadow-[inset_0_1px_0_rgb(255_255_255/.4)] transition-transform duration-200 group-hover:scale-105', accent ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-fg')}><Icon icon={icon} size={23} /></span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="text-[17px] leading-[22px] font-semibold text-fg">{title}</span>
@@ -71,7 +73,7 @@ export function ComputerStep({ stage, price, offered, onCloud, onOwn, onHave, on
       secondary={onHave ? { title: t('onboarding.computer.haveAccount'), onClick: onHave } : undefined}
     >
       <div className={offered ? 'mx-auto grid max-w-[820px] grid-cols-1 gap-3 min-[900px]:grid-cols-2' : 'mx-auto max-w-[420px]'}>
-        {offered ? <Choice icon={Cloud} title={cloud.title} price={cloud.price} line={cloud.line} onClick={onCloud} delay={0.14} /> : null}
+        {offered ? <Choice icon={Cloud} accent title={cloud.title} price={cloud.price} line={cloud.line} onClick={onCloud} delay={0.14} /> : null}
         <Choice icon={Laptop} title={own.title} tag={freeTag()} line={own.line} onClick={onOwn} delay={offered ? 0.2 : 0.14} />
       </div>
     </StepShell>
