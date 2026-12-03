@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'শর্তাবলি',
   'onboarding.privacy': 'গোপনীয়তা',
   'onboarding.welcome.pickUp': 'নিন, একটা বেছে নিন',
+  'onboarding.welcome.hello': 'হাই, আমি Appu!',
   'onboarding.step': 'ধাপ {at} / {of}',
   'onboarding.crew': 'AppuBot ও বন্ধুরা',
   'onboarding.offer.free': 'বিনামূল্যে',

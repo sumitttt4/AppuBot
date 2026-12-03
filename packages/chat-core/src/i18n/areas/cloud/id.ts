@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': 'Ketentuan',
   'onboarding.privacy': 'Privasi',
   'onboarding.welcome.pickUp': 'Ayo, pilih satu',
+  'onboarding.welcome.hello': 'Hai, aku Appu!',
   'onboarding.step': 'Langkah {at} dari {of}',
   'onboarding.crew': 'AppuBot dan kawan-kawan',
   'onboarding.offer.free': 'Gratis',

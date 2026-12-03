@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'शर्तें',
   'onboarding.privacy': 'गोपनीयता',
   'onboarding.welcome.pickUp': 'चलिए, एक चुन लीजिए',
+  'onboarding.welcome.hello': 'नमस्ते, मैं Appu हूँ!',
   'onboarding.step': 'चरण {at} / {of}',
   'onboarding.crew': 'AppuBot और दोस्त',
   'onboarding.offer.free': 'मुफ़्त',

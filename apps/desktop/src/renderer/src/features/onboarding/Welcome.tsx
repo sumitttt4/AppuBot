@@ -47,44 +47,45 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
   const { w, h } = useWindowSize();
   const [free, paid] = offer.split(' · ');
   const below = reduced ? STILL_CREW_HEIGHT : heapHeight(w, h);
-  // "Go on, pick one up", until one is
-  const [grabbed, setGrabbed] = useState(false);
-
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="drag absolute inset-x-0 top-0 h-12" />
       {/* the words sit above the bots: one falling in passes behind them, one held (Playground's z-20) goes over them; the
           column lets the pointer through to a bot behind it, and only its controls take clicks */}
-      <div className="pointer-events-none relative z-[2] flex flex-col items-center justify-center px-10 text-center" style={{ height: Math.max(380, h - below) }}>
+      <div
+        className="pointer-events-none relative z-[2] flex flex-col items-center justify-center px-10 pb-4 text-center"
+        style={{ height: Math.max(380, h - below) }}
+      >
         <motion.div {...rise(0.05, 14)}>
-          {/* two balanced lines, set tight: a display size wants a heavier weight and less tracking than body text */}
-          <Headline className="max-w-[680px] text-[64px] leading-[1.02] font-semibold tracking-[-0.04em] [@media(max-height:760px)]:max-w-[560px] [@media(max-height:760px)]:text-[52px] [@media(min-height:880px)]:max-w-[760px] [@media(min-height:880px)]:text-[72px]">{t('onboarding.welcome.headline')}</Headline>
+          {/* set big and tight, left-aligned like a greeting card's opening line: a display size wants a heavier weight and
+              less tracking than body text */}
+          <Headline className="max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.045em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
+            {t('onboarding.welcome.headline')}
+          </Headline>
         </motion.div>
         {/* what is free leads; the price under it is quieter, its figures set to line up */}
         <motion.div {...rise(0.15, 8)} className="mt-5 flex flex-col items-center gap-0.5 [@media(max-height:760px)]:mt-4" aria-label={offer}>
-          <span className="text-[18px] leading-[26px] font-medium tracking-[-0.015em] text-fg">{free}</span>
+          <span className="text-[19px] leading-[26px] font-medium tracking-[-0.015em] text-fg">{free}</span>
           {paid ? <span className="text-[15px] leading-[22px] text-fg-2 tabular-nums">{paid}</span> : null}
         </motion.div>
-        <motion.div {...rise(0.25, 8)} className="pointer-events-auto mt-8 flex flex-col items-center gap-2 [@media(max-height:760px)]:mt-6">
-          <Cta title={t('onboarding.continue')} onClick={onNext} />
-          <button
-            type="button" onClick={onSignIn} disabled={signingIn}
-            className="no-drag squircle flex h-9 items-center rounded-[10px] px-3 text-[15px] text-fg-2 hover:bg-surface-2 disabled:opacity-60"
-          >
-            <Trans k="onboarding.welcome.haveAccount" params={{ action: <span className="font-semibold text-fg">{signingIn ? t('onboarding.signingIn') : t('onboarding.signIn')}</span> }} />
-          </button>
+        <motion.div {...rise(0.25, 8)} className="pointer-events-auto mt-8 flex flex-col items-center gap-3 [@media(max-height:760px)]:mt-6">
+          <div className="flex flex-col items-center gap-2.5">
+            <Cta title={t('onboarding.continue')} onClick={onNext} className="w-[340px]" />
+            <button
+              type="button" onClick={onSignIn} disabled={signingIn}
+              className="ab-press ob-chip no-drag squircle flex h-10 items-center rounded-[12px] px-4 text-[15px] text-fg-2 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ab-ring)]"
+            >
+              <Trans k="onboarding.welcome.haveAccount" params={{ action: <span className="font-semibold text-fg">{signingIn ? t('onboarding.signingIn') : t('onboarding.signIn')}</span> }} />
+            </button>
+          </div>
           <div className="flex gap-3">
             <LinkText title={t('onboarding.terms')} url={TERMS_URL} />
             <LinkText title={t('onboarding.privacy')} url={PRIVACY_URL} />
           </div>
         </motion.div>
-        {reduced ? null : (
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: grabbed ? 0 : 1 }} transition={{ duration: grabbed ? 0.26 : 0.6, delay: grabbed ? 0 : 1.6 }} className="mt-6 text-[13px] leading-[18px] font-medium text-fg-2 [@media(max-height:760px)]:mt-4">
-            {t('onboarding.welcome.pickUp')}
-          </motion.p>
-        )}
       </div>
-      <Playground onGrab={() => setGrabbed(true)} />
+      {/* the crew says hello once it has landed: Appu in a bubble, with the invitation to pick one up */}
+      <Playground hello={t('onboarding.welcome.hello')} aside={reduced ? undefined : t('onboarding.welcome.pickUp')} onGrab={() => undefined} />
     </div>
   );
 }

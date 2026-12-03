@@ -658,6 +658,7 @@ export default {
   'onboarding.terms': 'Warunki',
   'onboarding.privacy': 'Prywatność',
   'onboarding.welcome.pickUp': 'Śmiało, złap któregoś',
+  'onboarding.welcome.hello': 'Cześć, jestem Appu!',
   'onboarding.step': 'Krok {at} z {of}',
   'onboarding.crew': 'AppuBot i przyjaciele',
   'onboarding.offer.free': 'Za darmo',

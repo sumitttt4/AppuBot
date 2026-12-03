@@ -5,9 +5,9 @@
  * once the heap is still) and drawn by moving each bot straight from the frame, without a render. Only the bots take
  * the pointer: the page under them stays usable. Reduce motion: the crew stands still in a row.
  */
-import { memo, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { BOT_COLORS, type BotShape } from '@appubot/protocol';
-import { BotAvatar } from '../../components/ui';
+import { BotAvatar, cn } from '../../components/ui';
 import { APPU_ORANGE, BotCrew } from './art';
 import { useReducedMotion } from './mocks';
 import { BODY, HELD, LEAN, R, TX, TY, VX, VY, WAIT, X, Y, atRest, clampSpeed, startBodies, stepBodies, type PlayBox } from './playPhysics';
@@ -64,6 +64,11 @@ const HEAP_SHARE = 0.3;
 const PACKING = 0.78;
 /** a pointer that moved less than this clicked (a cheer), it didn't throw */
 const TAP_SLOP = 6;
+/** when the heap has landed and the crew says hello (ms), and how long the wave takes to cross it */
+const HELLO_AT = 2400;
+const HELLO_SPAN = 700;
+/** Appu's word bubble sits this far above its head */
+const BUBBLE_GAP = 10;
 
 const BASE_AREA = BOTS.reduce((sum, b) => sum + Math.PI * (b.d / 2) ** 2, 0);
 
@@ -90,12 +95,16 @@ const Body = memo(function Body({ i, bot, d, world, onGrab, roomRef }: {
   const grab = useRef<{ ox: number; oy: number; moved: number; x0: number; y0: number; trail: { x: number; y: number; t: number }[] } | null>(null);
   world.current.offs[i] = { x: (size * body.cx) / 100, y: (size * body.cy) / 100 };
 
-  // Appu cheers once the crew has landed
+  // once the crew has landed they say hello: a wave of cheers across the heap, left to right, Appu's among them
   useEffect(() => {
-    if (i !== 0) return;
-    const t = setTimeout(() => setCheer((n) => n + 1), 3000);
-    return () => clearTimeout(t);
-  }, [i]);
+    let wave: ReturnType<typeof setTimeout> | undefined;
+    const landed = setTimeout(() => {
+      const w = world.current;
+      const x = w.s[i * BODY + X] ?? 0;
+      wave = setTimeout(() => setCheer((n) => n + 1), (Math.max(0, Math.min(1, x / Math.max(1, w.box.w)))) * HELLO_SPAN);
+    }, HELLO_AT);
+    return () => { clearTimeout(landed); clearTimeout(wave); };
+  }, [i, world]);
 
   const at = (e: ReactPointerEvent) => {
     const r = roomRef.current!.getBoundingClientRect();
@@ -159,12 +168,43 @@ const Body = memo(function Body({ i, bot, d, world, onGrab, roomRef }: {
   );
 });
 
-export function Playground({ onGrab }: {
+/**
+ * What Appu says, in a bubble over its head: its hello and, under it, a line of its own (`aside`). The tail points
+ * down at Appu. Placed by the caller (the heap's frame loop moves it with Appu).
+ */
+export function SpeechBubble({ hello, aside, className, style, ref }: {
+  hello: string; aside?: string; className?: string; style?: CSSProperties; ref?: RefObject<HTMLDivElement | null>;
+}) {
+  return (
+    <div ref={ref} className={cn('pointer-events-none absolute top-0 left-0 z-[3] whitespace-nowrap', className)} style={style} role="status">
+      <div className="relative -translate-x-1/2 -translate-y-full rounded-[18px] bg-surface px-4 pt-2.5 pb-3 text-left shadow-[var(--ab-shadow-pop)]">
+        <p className="text-[17px] leading-[22px] font-semibold tracking-[-0.015em] text-fg">{hello}</p>
+        {aside ? <p className="mt-0.5 text-[13px] leading-[18px] text-fg-2">{aside}</p> : null}
+        {/* the tail, down at Appu */}
+        <span aria-hidden className="absolute top-full left-1/2 size-3 -translate-x-1/2 -translate-y-1.5 rotate-45 rounded-[2px] bg-surface" />
+      </div>
+    </div>
+  );
+}
+
+export function Playground({ onGrab, hello, aside }: {
   /** a bot was picked up (the page drops its hint) */
   onGrab: () => void;
+  /** Appu's hello, said in a bubble over its head once the heap has landed, until a bot is picked up */
+  hello?: string;
+  /** the bubble's second line ("Go on, pick one up") */
+  aside?: string;
 }) {
   const reduced = useReducedMotion();
   const roomRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const [greeting, setGreeting] = useState(false);
+  const [grabbed, setGrabbed] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setGreeting(true), HELLO_AT);
+    return () => clearTimeout(t);
+  }, []);
+  const grabbedOne = () => { setGrabbed(true); onGrab(); };
   const [room, setRoom] = useState<{ w: number; h: number } | null>(null);
   const frame = useRef(0);
   const world = useRef<World>({ s: [], box: { w: 0, h: 0, top: 0 }, awake: false, els: [], offs: [], wake: () => undefined });
@@ -197,6 +237,13 @@ export function Playground({ onGrab }: {
         el.style.zIndex = s[o + HELD] ? '20' : '1';
         el.style.transform = `translate3d(${s[o + X]! - off.x}px, ${s[o + Y]! - off.y}px, 0) rotate(${s[o + LEAN]!}deg)`;
       });
+      // Appu's bubble rides over its head, kept inside the room
+      const b = bubbleRef.current;
+      if (b && s.length >= BODY) {
+        const half = (b.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0;
+        const x = Math.max(half / 2 + 8, Math.min(w.box.w - half / 2 - 8, s[X]!));
+        b.style.transform = `translate3d(${x}px, ${Math.max(0, s[Y]! - s[R]! - BUBBLE_GAP)}px, 0)`;
+      }
     };
     const tick = (t: number) => {
       frame.current = 0;
@@ -227,14 +274,23 @@ export function Playground({ onGrab }: {
   if (reduced) {
     return (
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-10">
-        <BotCrew scale={1.3} still />
+        <div className="relative">
+          <BotCrew scale={1.3} still />
+          {hello ? <SpeechBubble hello={hello} style={{ left: '50%', top: -BUBBLE_GAP }} /> : null}
+        </div>
       </div>
     );
   }
 
   return (
     <div ref={roomRef} className="pointer-events-none absolute top-0 bottom-0" style={{ left: WALL, right: WALL }} aria-hidden>
-      {room ? BOTS.map((bot, i) => <Body key={i} i={i} bot={bot} d={widths[i]!} world={world} onGrab={onGrab} roomRef={roomRef} />) : null}
+      {room ? BOTS.map((bot, i) => <Body key={i} i={i} bot={bot} d={widths[i]!} world={world} onGrab={grabbedOne} roomRef={roomRef} />) : null}
+      {hello ? (
+        <SpeechBubble
+          ref={bubbleRef} hello={hello} aside={aside}
+          className={cn('transition-opacity duration-300', greeting && !grabbed ? 'opacity-100' : 'opacity-0')}
+        />
+      ) : null}
     </div>
   );
 }

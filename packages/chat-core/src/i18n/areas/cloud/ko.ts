@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': '약관',
   'onboarding.privacy': '개인정보',
   'onboarding.welcome.pickUp': '자, 하나 집어 보세요',
+  'onboarding.welcome.hello': '안녕, 나는 Appu야!',
   'onboarding.step': '{of}단계 중 {at}단계',
   'onboarding.crew': 'AppuBot과 친구들',
   'onboarding.offer.free': '무료',

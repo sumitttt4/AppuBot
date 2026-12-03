@@ -738,6 +738,7 @@ export const en = {
   'onboarding.privacy': 'Privacy',
   // a hint to drag one of the bots on the screen
   'onboarding.welcome.pickUp': 'Go on, pick one up',
+  'onboarding.welcome.hello': 'Hi, I’m Appu!',
   'onboarding.step': 'Step {at} of {of}',
   'onboarding.crew': 'AppuBot and friends',
   // what is free and what is paid; {machine} is Mac, PC or computer, {price} money like “$19”

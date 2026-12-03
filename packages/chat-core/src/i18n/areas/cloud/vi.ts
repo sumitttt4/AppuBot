@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': 'Điều khoản',
   'onboarding.privacy': 'Quyền riêng tư',
   'onboarding.welcome.pickUp': 'Nào, chọn một bạn đi',
+  'onboarding.welcome.hello': 'Chào, mình là Appu!',
   'onboarding.step': 'Bước {at}/{of}',
   'onboarding.crew': 'AppuBot và những người bạn',
   'onboarding.offer.free': 'Miễn phí',

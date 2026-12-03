@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'Voorwaarden',
   'onboarding.privacy': 'Privacy',
   'onboarding.welcome.pickUp': 'Toe maar, pak er een op',
+  'onboarding.welcome.hello': 'Hoi, ik ben Appu!',
   'onboarding.step': 'Stap {at} van {of}',
   'onboarding.crew': 'AppuBot en vrienden',
   'onboarding.offer.free': 'Gratis',

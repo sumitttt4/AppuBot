@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': '条款',
   'onboarding.privacy': '隐私',
   'onboarding.welcome.pickUp': '来，拿起一个试试',
+  'onboarding.welcome.hello': '你好，我是 Appu！',
   'onboarding.step': '第 {at} 步，共 {of} 步',
   'onboarding.crew': 'AppuBot 和伙伴们',
   'onboarding.offer.free': '免费',

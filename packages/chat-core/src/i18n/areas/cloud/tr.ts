@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'Koşullar',
   'onboarding.privacy': 'Gizlilik',
   'onboarding.welcome.pickUp': 'Haydi, birini tut',
+  'onboarding.welcome.hello': 'Merhaba, ben Appu!',
   'onboarding.step': 'Adım {at}/{of}',
   'onboarding.crew': 'AppuBot ve arkadaşları',
   'onboarding.offer.free': 'Ücretsiz',

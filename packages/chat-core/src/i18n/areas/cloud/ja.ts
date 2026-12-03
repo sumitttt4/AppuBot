@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': '利用規約',
   'onboarding.privacy': 'プライバシー',
   'onboarding.welcome.pickUp': 'さあ、ひとつつかんでみて',
+  'onboarding.welcome.hello': 'こんにちは、Appuだよ！',
   'onboarding.step': 'ステップ{at}/{of}',
   'onboarding.crew': 'AppuBotと仲間たち',
   'onboarding.offer.free': '無料',

@@ -9,6 +9,7 @@ import { Icon, Spinner, cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 import { IS_MAC } from '../../lib/platform';
 import { PHASES, phaseOf, type OnboardingStep } from './setupFlow';
+import './onboarding.css';
 
 /** the step on screen, for its stage dots */
 export const StepContext = createContext<OnboardingStep>('welcome');
@@ -77,17 +78,18 @@ export interface StepAction {
 }
 
 /** The page's main action: a wide button in AppuBot's orange. */
-export function Cta({ title, onClick, icon, mark, loading, disabled, variant = 'accent', autoFocus }: StepAction) {
+export function Cta({ title, onClick, icon, mark, loading, disabled, variant = 'accent', autoFocus, className }: StepAction & { className?: string }) {
   const off = disabled || loading;
   return (
     <button
       type="button" onClick={onClick} disabled={off} autoFocus={autoFocus} aria-busy={loading || undefined}
       className={cn(
         'ab-press squircle no-drag flex h-12 w-[340px] max-w-full items-center justify-center gap-2.5 rounded-[16px] px-6 text-[16px] font-semibold tracking-ui transition-colors',
-        'focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_var(--ab-bg),0_0_0_4px_var(--ab-ring)]',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ab-ring)]',
         disabled && !loading ? 'bg-surface-2 text-muted'
-          : variant === 'ink' ? 'bg-fg text-bg hover:bg-[color-mix(in_srgb,var(--ab-fg)_86%,var(--ab-bg))]'
-            : 'bg-accent text-white hover:bg-[color-mix(in_srgb,var(--ab-accent)_88%,black)] active:bg-accent-strong',
+          : variant === 'ink' ? 'ob-solid [--ob-fill:var(--ab-fg)] text-bg'
+            : 'ob-solid [--ob-fill:var(--ab-accent)] text-white',
+        className,
       )}
     >
       {loading ? <Spinner size={17} /> : icon ? <Icon icon={icon} size={18} /> : mark}

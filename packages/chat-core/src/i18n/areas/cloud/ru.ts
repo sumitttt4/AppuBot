@@ -658,6 +658,7 @@ export default {
   'onboarding.terms': 'Условия',
   'onboarding.privacy': 'Конфиденциальность',
   'onboarding.welcome.pickUp': 'Давайте, возьмите одного',
+  'onboarding.welcome.hello': 'Привет, я Appu!',
   'onboarding.step': 'Шаг {at} из {of}',
   'onboarding.crew': 'AppuBot и друзья',
   'onboarding.offer.free': 'Бесплатно',

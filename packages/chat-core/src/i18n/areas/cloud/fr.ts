@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'Conditions',
   'onboarding.privacy': 'Confidentialité',
   'onboarding.welcome.pickUp': 'Allez-y, attrapez-en un',
+  'onboarding.welcome.hello': 'Salut, moi c’est Appu !',
   'onboarding.step': 'Étape {at} sur {of}',
   'onboarding.crew': 'AppuBot et ses amis',
   'onboarding.offer.free': 'Gratuit',

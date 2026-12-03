@@ -614,6 +614,7 @@ export default {
   'onboarding.terms': 'Termini',
   'onboarding.privacy': 'Privacy',
   'onboarding.welcome.pickUp': 'Dai, prendine uno',
+  'onboarding.welcome.hello': 'Ciao, sono Appu!',
   'onboarding.step': 'Passo {at} di {of}',
   'onboarding.crew': 'AppuBot e amici',
   'onboarding.offer.free': 'Gratis',

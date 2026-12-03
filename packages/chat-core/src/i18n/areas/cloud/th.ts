@@ -592,6 +592,7 @@ export default {
   'onboarding.terms': 'ข้อกำหนด',
   'onboarding.privacy': 'ความเป็นส่วนตัว',
   'onboarding.welcome.pickUp': 'เอาเลย เลือกมาสักตัว',
+  'onboarding.welcome.hello': 'สวัสดี ฉันคือ Appu!',
   'onboarding.step': 'ขั้นตอน {at} จาก {of}',
   'onboarding.crew': 'AppuBot และผองเพื่อน',
   'onboarding.offer.free': 'ฟรี',

@@ -702,6 +702,7 @@ export default {
   'onboarding.terms': 'الشروط',
   'onboarding.privacy': 'الخصوصية',
   'onboarding.welcome.pickUp': 'هيا، اختر واحدًا',
+  'onboarding.welcome.hello': 'مرحبًا، أنا Appu!',
   'onboarding.step': 'الخطوة {at} من {of}',
   'onboarding.crew': 'AppuBot ورفاقه',
   'onboarding.offer.free': 'مجاني',
