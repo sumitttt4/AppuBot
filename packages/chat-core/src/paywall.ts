@@ -533,8 +533,11 @@ export const PAYWALL_TOKENS: Record<'dark' | 'light', Record<string, string>> = 
   },
 };
 
-/** the face the site sets everything in (each surface serves the file: Geist Variable, latin, OFL) */
-export const PAYWALL_FONT_FAMILY = '"Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+/**
+ * the cards' face: the desktop app's Manrope (it serves Manrope Variable, OFL), else Geist, which the site sets
+ * everything in and serves itself
+ */
+export const PAYWALL_FONT_FAMILY = '"Manrope Variable", "Manrope", "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 
 const vars = (t: Record<string, string>) => Object.entries(t).map(([k, v]) => `${k}:${v}`).join(';');
 

@@ -1,8 +1,8 @@
 import React, { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-// the app's face, upright and italic (Geist, OFL: latin, latin-ext, cyrillic, vietnamese; other scripts fall back to the system's)
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist/wght-italic.css';
+// the app's face (Manrope, OFL: latin, latin-ext, cyrillic, greek, vietnamese; upright only, so italics are drawn slanted;
+// other scripts fall back to the system's)
+import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 import App from './App';
 import './index.css';

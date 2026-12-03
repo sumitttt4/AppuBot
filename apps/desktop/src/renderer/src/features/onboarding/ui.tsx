@@ -51,8 +51,8 @@ export function TopBar({ onBack, center, right }: { onBack?: () => void; center?
 }
 
 /**
- * A headline's words, each arriving a beat after the last: out of a blur, up a little, and from Geist's thin weight
- * to the headline's own. Geist is a variable font, so the weight moves smoothly; an unseen copy of each word at its
+ * A headline's words, each arriving a beat after the last: out of a blur, up a little, and from Manrope's light weight
+ * to the headline's own. Manrope is a variable font, so the weight moves smoothly; an unseen copy of each word at its
  * final weight holds its place, so the lines never shift while it grows. A language written without spaces arrives
  * as one piece. Reduce motion: onboarding.css leaves the words as they are.
  */
@@ -73,10 +73,10 @@ export function Words({ text }: { text: string }) {
   );
 }
 
-/** A display headline, centred: Geist set semibold and tight, its words arriving one by one (Words) when it is plain text. */
+/** A display headline, centred: Manrope set semibold and tight, its words arriving one by one (Words) when it is plain text. */
 export function Headline({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <h1 className={cn('text-center font-display text-[40px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-fg', className)}>
+    <h1 className={cn('text-center font-display text-[40px] leading-[1.08] font-semibold tracking-[-0.026em] text-balance text-fg', className)}>
       {typeof children === 'string' ? <Words text={children} /> : children}
     </h1>
   );

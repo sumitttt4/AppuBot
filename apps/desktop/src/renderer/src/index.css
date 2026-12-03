@@ -4,14 +4,14 @@
 @import "./themes/messages.css"; /* the Messages theme (html[data-theme="messages"]; lib/appearance.ts) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Fontsource registers "<Family> Variable" for variable fonts. One face for the whole app, headings included: Geist
-   (bundled, main.tsx), as appubot.com and the plan cards are set; a script it doesn't carry (Devanagari, Arabic, CJK,
-   Thai…) falls to the system's face behind it. */
+/* Fontsource registers "<Family> Variable" for variable fonts. One face for the whole app, headings and the plan cards
+   included: Manrope (bundled, main.tsx); a script it doesn't carry (Devanagari, Arabic, CJK, Thai…) falls to the
+   system's face behind it. */
 @theme {
-  --font-display: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Devanagari", system-ui, sans-serif;
-  /* chat text (messages): the system's face, Geist behind it where the system has none */
-  --font-chat: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Geist Variable", "Noto Sans Devanagari", sans-serif;
+  --font-display: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Devanagari", system-ui, sans-serif;
+  /* chat text (messages): the system's face, Manrope behind it where the system has none */
+  --font-chat: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Manrope Variable", "Noto Sans Devanagari", sans-serif;
   /* the code face (JetBrains Mono, bundled) for chips, inline code and code blocks */
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, monospace;
   --animate-caret: caret-blink 1.06s steps(2, start) infinite;
@@ -38,7 +38,7 @@
 /* The chat's column (2026-11-27): messages and the composer share both edges, at least 80px in from
    the chat's sides and at most 960px wide, never narrower than the old 46rem column where there is room for it. */
 .chat-column { width: 100%; max-width: min(960px, max(46rem, 100% - 160px)); margin-inline: auto; }
-/* Chat text is set in the system's own face (SF Pro on a Mac) rather than the app's Geist, as messaging apps set it;
+/* Chat text is set in the system's own face (SF Pro on a Mac) rather than the app's Manrope, as messaging apps set it;
    code keeps its mono face */
 .chat-markdown { font-family: var(--font-chat); }
 /* a small badge arriving: a fade from 98%. Menus, popovers, tooltips and dialogs don't use it: they open and close in
@@ -268,7 +268,7 @@ html[dir='rtl'] [data-rtl-mirror] { scale: -1 1; }
 .chat-markdown .chat-markdown-task-checkbox { width: .95em; height: .95em; margin: 0 .4em .1em -1.4em; vertical-align: middle; accent-color: var(--ab-primary); }
 .chat-markdown hr { margin: 1.5rem 0; border: 0; border-top: 1px solid var(--ab-border); }
 .chat-markdown h1, .chat-markdown h2, .chat-markdown h3, .chat-markdown h4, .chat-markdown h5, .chat-markdown h6 {
-  margin: 1.1em 0 .35em; font-family: var(--font-display); font-weight: 500; line-height: 1.25; letter-spacing: -0.04em;
+  margin: 1.1em 0 .35em; font-family: var(--font-display); font-weight: 500; line-height: 1.25; letter-spacing: -0.025em;
 }
 .chat-markdown h1 { font-size: 1.75em; }
 .chat-markdown h2 { font-size: 1.55em; }
@@ -318,7 +318,7 @@ html[dir='rtl'] [data-rtl-mirror] { scale: -1 1; }
 .chat-markdown--user :not(pre) > code { background: color-mix(in srgb, var(--ab-fg) 9%, transparent); box-shadow: none; }
 .chat-markdown--user :not(.rare-code) > pre { background: color-mix(in srgb, var(--ab-fg) 7%, transparent); }
 /* A text message's type, in either bubble: 15px, a reply's prose on a 22px line and your own words on 20, a touch of
-   tracking (Geist sits tight at this size), blocks 10px apart; code keeps its own size and spacing. */
+   tracking (Manrope sits tight at this size), blocks 10px apart; code keeps its own size and spacing. */
 :is(.chat-bubble-reply, .chat-bubble-sent) .chat-markdown { font-size: 15px; line-height: 22px; letter-spacing: .01em; }
 /* a reply holding a table or a code block may run wider than a bubble of words (58% of the column, AgentTurn.tsx) */
 .chat-bubble-reply:has(.chat-markdown-table, .chat-markdown-codeblock) { max-width: 88%; }

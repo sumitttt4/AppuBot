@@ -31,6 +31,7 @@
     "@appubot/mcp-bridge": "workspace:*",
     "@appubot/protocol": "workspace:*",
     "@appubot/theme": "workspace:*",
+    "@fontsource-variable/manrope": "5.3.0",
     "@hono/node-server": "^2.1.0",
     "@modelcontextprotocol/sdk": "^1.32.0",
     "@novnc/novnc": "1.7.0",
@@ -53,7 +54,6 @@
   },
   "devDependencies": {
     "@composio/core": "^0.22.0",
-    "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@hugeicons/core-free-icons": "^4.3.5",

@@ -5,7 +5,6 @@ import {
   type CurrentPlan, type PaywallCell, type PaywallIcon, type PaywallKind, type PlanGroup,
 } from '@appubot/chat-core';
 import { CLOUD_TEAM_MEMBERS, type CloudAccountView, type CloudInterval } from '@appubot/protocol';
-import geistUrl from '../../assets/fonts/geist-latin-wght-normal.woff2?url';
 import { Input } from '../../components/ui';
 import { native } from '../../lib/native';
 import { openSupport } from '../support/support';
@@ -16,7 +15,7 @@ import { soldOutText } from './names';
 /**
  * The plan cards (Settings › Billing): THE paywall, appubot.com's plan cards, drawn from
  * chat-core `paywall.ts` exactly as the backend's account page draws them (`paywallView` for the cells, `paywallCss`
- * for the site's classes, colours, type and breakpoints, Geist as the site sets it). The control row (Personal | Work
+ * for the site's classes, colours, type and breakpoints; set in the app's Manrope, where the site's are Geist). The control row (Personal | Work
  * at the left; "− 1 person +", whose steps across 1 and 2 switch Personal and Work, and Monthly | Yearly "2 months
  * free" at the right), then the cards in one row: Free first on Personal, Custom last on Work, Pro's or Scale's with
  * the stronger edge and the filled button; each with its price, its big AI figure, "Everything in …, and:" and its
@@ -42,9 +41,8 @@ export function usePlanChoice(start: { kind?: PaywallKind; interval?: CloudInter
   return { kind, setKind, interval, setInterval, members, setMembers: (n) => setMembersRaw(clampMembers(n)) };
 }
 
-/** the shared stylesheet, once: the site's paywall CSS with the app's light/dark, and the face */
-const STYLE = `@font-face{font-family:"Geist Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${geistUrl}) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-${paywallCss({ light: 'html:not(.dark) .pw', dark: 'html.dark .pw' })}`;
+/** the shared stylesheet, once: the site's paywall CSS with the app's light/dark (its face is the app's Manrope, main.tsx) */
+const STYLE = `${paywallCss({ light: 'html:not(.dark) .pw', dark: 'html.dark .pw' })}`;
 
 export function PlanCards({ view, choice, mode, current, soldOut, blocked, loadingId, onPick, onFree, freeLabel, code }: {
   view: CloudAccountView;

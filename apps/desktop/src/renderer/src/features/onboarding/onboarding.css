@@ -91,7 +91,7 @@
 }
 
 /* The welcome's motion (Reduce motion: none of it; the components leave the classes off). */
-/* a headline word: out of a blur, up, and from Geist's thin weight to its own, a beat after the word before */
+/* a headline word: out of a blur, up, and from Manrope's light weight to its own, a beat after the word before */
 .ob-word { animation: ob-word 900ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 60ms); }
 @keyframes ob-word {
   from { opacity: 0; translate: 0 .32em; filter: blur(10px); font-weight: 250; }

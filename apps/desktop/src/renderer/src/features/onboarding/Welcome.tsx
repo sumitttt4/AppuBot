@@ -63,8 +63,8 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
       >
         <div>
           {/* set big and tight: a display size wants a heavier weight and less tracking than body text. Its words arrive one
-              by one, each growing out of a blur and out of Geist's thin weights into its semibold (Words) */}
-          <Headline className="pointer-events-auto max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.045em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
+              by one, each growing out of a blur and out of Manrope's light weights into its semibold (Words) */}
+          <Headline className="pointer-events-auto max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.032em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
             {t('onboarding.welcome.headline')}
           </Headline>
         </div>
