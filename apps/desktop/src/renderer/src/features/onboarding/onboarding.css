@@ -89,3 +89,29 @@
   .ob-solid:not(:disabled):hover { background: color-mix(in oklab, var(--ob-fill), white 10%); }
   .ob-chip:not(:disabled):hover { background: var(--ab-surface-3); }
 }
+
+/* The welcome's motion (Reduce motion: none of it; the components leave the classes off). */
+/* a headline word: out of a blur, up, and from Geist's thin weight to its own, a beat after the word before */
+.ob-word { animation: ob-word 900ms cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 75ms + 60ms); }
+@keyframes ob-word {
+  from { opacity: 0; translate: 0 .32em; filter: blur(10px); font-weight: 250; }
+  60% { opacity: 1; filter: blur(0); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+/* the main button: a light sweeps across its face once, as the page settles */
+.ob-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.ob-sheen::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .42) 48%, rgb(255 255 255 / .1) 58%, transparent 70%);
+  translate: -110% 0; animation: ob-sheen 1100ms cubic-bezier(.4, 0, .2, 1) 1250ms both;
+}
+@keyframes ob-sheen { to { translate: 110% 0; } }
+/* Appu's bubble springs up out of Appu, its second line following */
+.ob-pop { transform-origin: 50% calc(100% + 8px); animation: ob-pop 520ms cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes ob-pop { from { scale: .3; opacity: 0; } 40% { opacity: 1; } to { scale: 1; opacity: 1; } }
+.ob-aside { animation: ob-aside 400ms ease-out 650ms both; }
+@keyframes ob-aside { from { opacity: 0; translate: 0 3px; } to { opacity: 1; translate: 0 0; } }
+/* what follows the headline rises in after it (each block's delay in --d) */
+.ob-rise { animation: ob-rise 600ms cubic-bezier(.25, 1, .5, 1) var(--d, 0ms) both; }
+@keyframes ob-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ob-word, .ob-sheen::after, .ob-pop, .ob-aside, .ob-rise { animation: none; } }

@@ -65,10 +65,14 @@ const PACKING = 0.78;
 /** a pointer that moved less than this clicked (a cheer), it didn't throw */
 const TAP_SLOP = 6;
 /** when the heap has landed and the crew says hello (ms), and how long the wave takes to cross it */
-const HELLO_AT = 2400;
+const HELLO_AT = 3000;
+/** the crew starts dropping in this long after the page (ms), as the headline's last words arrive */
+const DROP_AFTER = 600;
 const HELLO_SPAN = 700;
 /** Appu's word bubble sits this far above its head */
 const BUBBLE_GAP = 10;
+/** Appu types its hello this fast (ms a character) */
+const TYPE_MS = 42;
 
 const BASE_AREA = BOTS.reduce((sum, b) => sum + Math.PI * (b.d / 2) ** 2, 0);
 
@@ -168,20 +172,40 @@ const Body = memo(function Body({ i, bot, d, world, onGrab, roomRef }: {
   );
 });
 
+/** A line that types itself out, a character (grapheme) at a time, once `on`; its full width is held from the start. */
+function Typed({ text, on, still }: { text: string; on: boolean; still?: boolean }) {
+  const parts = useMemo(() => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map((g) => g.segment), [text]);
+  const [n, setN] = useState(still ? parts.length : 0);
+  useEffect(() => {
+    if (still) { setN(parts.length); return; }
+    if (!on) { setN(0); return; }
+    let i = 0;
+    const timer = setInterval(() => { i += 1; setN(i); if (i >= parts.length) clearInterval(timer); }, TYPE_MS);
+    return () => clearInterval(timer);
+  }, [on, still, parts]);
+  return (
+    <span className="inline-grid">
+      <span aria-hidden className="invisible [grid-area:1/1]">{text}</span>
+      <span className="[grid-area:1/1]">{parts.slice(0, n).join('')}</span>
+    </span>
+  );
+}
+
 /**
- * What Appu says, in a bubble over its head: its hello and, under it, a line of its own (`aside`). The tail points
- * down at Appu. Placed by the caller (the heap's frame loop moves it with Appu).
+ * What Appu says, in a bubble over its head: its hello, typed out as the bubble springs up out of Appu, and under it a
+ * line of its own (`aside`). The tail points down at Appu. Placed by the caller (the heap's frame loop moves it with
+ * Appu); `still` (Reduce motion) shows it at once.
  */
-export function SpeechBubble({ hello, aside, className, style, ref }: {
-  hello: string; aside?: string; className?: string; style?: CSSProperties; ref?: RefObject<HTMLDivElement | null>;
+export function SpeechBubble({ hello, aside, shown = true, still, className, style, ref }: {
+  hello: string; aside?: string; shown?: boolean; still?: boolean; className?: string; style?: CSSProperties; ref?: RefObject<HTMLDivElement | null>;
 }) {
   return (
-    <div ref={ref} className={cn('pointer-events-none absolute top-0 left-0 z-[3] whitespace-nowrap', className)} style={style} role="status">
-      <div className="relative -translate-x-1/2 -translate-y-full rounded-[18px] bg-surface px-4 pt-2.5 pb-3 text-left shadow-[var(--ab-shadow-pop)]">
-        <p className="text-[17px] leading-[22px] font-semibold tracking-[-0.015em] text-fg">{hello}</p>
-        {aside ? <p className="mt-0.5 text-[13px] leading-[18px] text-fg-2">{aside}</p> : null}
+    <div ref={ref} className={cn('pointer-events-none absolute top-0 left-0 z-[3] whitespace-nowrap', className)} style={style} role="status" aria-label={aside ? `${hello} ${aside}` : hello}>
+      <div aria-hidden className={cn('relative -translate-x-1/2 -translate-y-full rounded-[18px] bg-surface px-4 pt-2.5 pb-3 text-left shadow-[var(--ab-shadow-pop)]', shown && !still && 'ob-pop')}>
+        <p className="text-[17px] leading-[22px] font-semibold tracking-[-0.015em] text-fg"><Typed text={hello} on={shown} still={still} /></p>
+        {aside ? <p className={cn('mt-0.5 text-[13px] leading-[18px] text-fg-2', shown && !still && 'ob-aside')}>{aside}</p> : null}
         {/* the tail, down at Appu */}
-        <span aria-hidden className="absolute top-full left-1/2 size-3 -translate-x-1/2 -translate-y-1.5 rotate-45 rounded-[2px] bg-surface" />
+        <span className="absolute top-full left-1/2 size-3 -translate-x-1/2 -translate-y-1.5 rotate-45 rounded-[2px] bg-surface" />
       </div>
     </div>
   );
@@ -265,8 +289,13 @@ export function Playground({ onGrab, hello, aside }: {
     if (!room || reduced) return;
     const w = world.current;
     w.box = { w: room.w, h: room.h, top: 0 };
-    if (!w.s.length) w.s = startBodies(widths.map((d) => d / 2), w.box);
-    else for (let i = 0; i < widths.length; i++) w.s[i * BODY + R] = widths[i]! / 2;
+    if (!w.s.length) {
+      // the crew starts dropping once the headline's words have mostly arrived, so the two don't arrive over each other
+      w.s = startBodies(widths.map((d) => d / 2), w.box);
+      const drop = setTimeout(() => w.wake(), DROP_AFTER);
+      return () => clearTimeout(drop);
+    }
+    for (let i = 0; i < widths.length; i++) w.s[i * BODY + R] = widths[i]! / 2;
     // a new room (the window was resized): the heap finds its floor again
     w.wake();
   }, [room, reduced, widths]);
@@ -276,7 +305,7 @@ export function Playground({ onGrab, hello, aside }: {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-10">
         <div className="relative">
           <BotCrew scale={1.3} still />
-          {hello ? <SpeechBubble hello={hello} style={{ left: '50%', top: -BUBBLE_GAP }} /> : null}
+          {hello ? <SpeechBubble hello={hello} still style={{ left: '50%', top: -BUBBLE_GAP }} /> : null}
         </div>
       </div>
     );
@@ -287,7 +316,7 @@ export function Playground({ onGrab, hello, aside }: {
       {room ? BOTS.map((bot, i) => <Body key={i} i={i} bot={bot} d={widths[i]!} world={world} onGrab={grabbedOne} roomRef={roomRef} />) : null}
       {hello ? (
         <SpeechBubble
-          ref={bubbleRef} hello={hello} aside={aside}
+          ref={bubbleRef} hello={hello} aside={aside} shown={greeting && !grabbed}
           className={cn('transition-opacity duration-300', greeting && !grabbed ? 'opacity-100' : 'opacity-0')}
         />
       ) : null}

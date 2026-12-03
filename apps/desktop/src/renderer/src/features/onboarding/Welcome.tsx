@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { cn } from '../../components/ui';
 import { PRIVACY_URL, TERMS_URL } from '../../lib/links';
 import { useT } from '../../lib/i18n';
 import { native } from '../../lib/native';
 import { Trans } from '../../lib/Trans';
 import { Playground, heapHeight } from './Playground';
 import { useReducedMotion } from './mocks';
-import { Cta, Headline, rise } from './ui';
+import { Cta, Headline } from './ui';
 
 /** the room the still crew takes at the bottom (Reduce motion) */
 const STILL_CREW_HEIGHT = 230;
@@ -19,6 +19,30 @@ function useWindowSize(): { w: number; h: number } {
     return () => window.removeEventListener('resize', f);
   }, []);
   return size;
+}
+
+/**
+ * The headline's words, each arriving a beat after the last: out of a blur, up a little, and from Geist's thin weight
+ * to the headline's own. Geist is a variable font, so the weight moves smoothly; an unseen copy of each word at its
+ * final weight holds its place, so the lines never shift while it grows. A language written without spaces arrives
+ * as one piece. Still: the words as they are.
+ */
+function Words({ text, still }: { text: string; still: boolean }) {
+  if (still) return <>{text}</>;
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={i}>
+          <span className="inline-grid justify-items-center">
+            <span aria-hidden className="invisible [grid-area:1/1]">{word}</span>
+            <span className="ob-word [grid-area:1/1]" style={{ '--i': i } as CSSProperties}>{word}</span>
+          </span>
+          {i < words.length - 1 ? ' ' : null}
+        </span>
+      ))}
+    </>
+  );
 }
 
 function LinkText({ title, url }: { title: string; url: string }) {
@@ -56,21 +80,21 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
         className="pointer-events-none relative z-[2] flex flex-col items-center justify-center px-10 pb-4 text-center"
         style={{ height: Math.max(380, h - below) }}
       >
-        <motion.div {...rise(0.05, 14)}>
-          {/* set big and tight, left-aligned like a greeting card's opening line: a display size wants a heavier weight and
-              less tracking than body text */}
-          <Headline className="max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.045em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
-            {t('onboarding.welcome.headline')}
+        <div>
+          {/* set big and tight: a display size wants a heavier weight and less tracking than body text. Its words arrive one
+              by one, each growing out of a blur and out of Geist's thin weights into its semibold (Words) */}
+          <Headline className="pointer-events-auto max-w-[720px] text-[68px] leading-[1] font-semibold tracking-[-0.045em] [@media(max-height:760px)]:max-w-[600px] [@media(max-height:760px)]:text-[56px] [@media(min-height:880px)]:max-w-[820px] [@media(min-height:880px)]:text-[80px]">
+            <Words text={t('onboarding.welcome.headline')} still={reduced} />
           </Headline>
-        </motion.div>
+        </div>
         {/* what is free leads; the price under it is quieter, its figures set to line up */}
-        <motion.div {...rise(0.15, 8)} className="mt-5 flex flex-col items-center gap-0.5 [@media(max-height:760px)]:mt-4" aria-label={offer}>
+        <div style={{ '--d': '520ms' } as CSSProperties} className="ob-rise mt-5 flex flex-col items-center gap-0.5 [@media(max-height:760px)]:mt-4" aria-label={offer}>
           <span className="text-[19px] leading-[26px] font-medium tracking-[-0.015em] text-fg">{free}</span>
           {paid ? <span className="text-[15px] leading-[22px] text-fg-2 tabular-nums">{paid}</span> : null}
-        </motion.div>
-        <motion.div {...rise(0.25, 8)} className="pointer-events-auto mt-8 flex flex-col items-center gap-3 [@media(max-height:760px)]:mt-6">
+        </div>
+        <div style={{ '--d': '640ms' } as CSSProperties} className="ob-rise pointer-events-auto mt-8 flex flex-col items-center gap-3 [@media(max-height:760px)]:mt-6">
           <div className="flex flex-col items-center gap-2.5">
-            <Cta title={t('onboarding.continue')} onClick={onNext} className="w-[340px]" />
+            <Cta title={t('onboarding.continue')} onClick={onNext} className={cn('w-[340px]', !reduced && 'ob-sheen')} />
             <button
               type="button" onClick={onSignIn} disabled={signingIn}
               className="ab-press ob-chip no-drag squircle flex h-10 items-center rounded-[12px] px-4 text-[15px] text-fg-2 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ab-ring)]"
@@ -82,7 +106,7 @@ export function Welcome({ offer, onNext, onSignIn, signingIn }: {
             <LinkText title={t('onboarding.terms')} url={TERMS_URL} />
             <LinkText title={t('onboarding.privacy')} url={PRIVACY_URL} />
           </div>
-        </motion.div>
+        </div>
       </div>
       {/* the crew says hello once it has landed: Appu in a bubble, with the invitation to pick one up */}
       <Playground hello={t('onboarding.welcome.hello')} aside={reduced ? undefined : t('onboarding.welcome.pickUp')} onGrab={() => undefined} />
