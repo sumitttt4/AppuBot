@@ -10,8 +10,8 @@
 @theme {
   --font-display: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", system-ui, sans-serif;
   --font-sans: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Devanagari", system-ui, sans-serif;
-  /* chat text (messages): the system's face, Manrope behind it where the system has none */
-  --font-chat: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Manrope Variable", "Noto Sans Devanagari", sans-serif;
+  /* chat text (messages): the app's Manrope like everything else; a script it doesn't carry falls to the system's face */
+  --font-chat: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, "Noto Sans Devanagari", sans-serif;
   /* the code face (JetBrains Mono, bundled) for chips, inline code and code blocks */
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SF Mono", SFMono-Regular, Menlo, monospace;
   --animate-caret: caret-blink 1.06s steps(2, start) infinite;
@@ -38,8 +38,8 @@
 /* The chat's column (2026-11-27): messages and the composer share both edges, at least 80px in from
    the chat's sides and at most 960px wide, never narrower than the old 46rem column where there is room for it. */
 .chat-column { width: 100%; max-width: min(960px, max(46rem, 100% - 160px)); margin-inline: auto; }
-/* Chat text is set in the system's own face (SF Pro on a Mac) rather than the app's Manrope, as messaging apps set it;
-   code keeps its mono face */
+/* Chat text is set in the app's Manrope, as the rest of the window is (before 2026-12-04 it was the system's own face,
+   as messaging apps set it); code keeps its mono face */
 .chat-markdown { font-family: var(--font-chat); }
 /* a small badge arriving: a fade from 98%. Menus, popovers, tooltips and dialogs don't use it: they open and close in
    one frame */
